@@ -38,6 +38,7 @@ let noteUntil = 0;
 let help = false;
 let runTimer = 0;
 let frame = 0;
+let accumulator = 0;
 
 const drag = { start: null, end: null, active: false };
 
@@ -236,7 +237,6 @@ else boot();
 function boot() {
   stageScene('free');
   let last = performance.now();
-  let accumulator = 0;
   function loop(now) {
     requestAnimationFrame(loop);
     const delta = Math.min(0.1, (now - last) / 1000);
